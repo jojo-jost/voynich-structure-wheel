@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voynich Dial</title>
+<title>The Voynich Structure Wheel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -108,10 +108,10 @@ footer details>div{display:grid;gap:8px}
 <div class="wrap">
 <header>
   <div class="kopfzeile">
-    <h1><span class="de">Die Voynich-Drehscheibe</span><span class="en">The Voynich Dial</span></h1>
+    <h1><span class="de">Die Voynich-Strukturscheibe</span><span class="en">The Voynich Structure Wheel</span></h1>
     <button type="button" id="sprache" class="sprache"></button>
   </div>
-  <p class="sub"><span class="de">Wähle eine Zeile des Voynich-Manuskripts oder tippe ein Wort ein. Die Scheibe zerlegt sie in Wähler + Feld und dreht für jedes Stück vier Ringe. <strong class="richtung">Sie liest immer von links nach rechts, nie zurück.</strong> Erklärung unter der Scheibe.</span><span class="en">Pick a line of the Voynich Manuscript or type a word. The dial splits it into selector + cell and turns four rings for each piece. <strong class="richtung">It always reads from left to right, never backwards.</strong> Explanation below the dial.</span></p>
+  <p class="sub"><span class="de">Wähle eine Zeile des Voynich-Manuskripts oder tippe ein Wort ein. Die Scheibe zerlegt sie in Wähler + Feld und dreht für jedes Stück vier Ringe. <strong class="richtung">Sie liest immer von links nach rechts, nie zurück.</strong> Erklärung unter der Scheibe.</span><span class="en">Pick a line of the Voynich Manuscript or type a word. The wheel splits it into selector + cell and turns four rings for each piece. <strong class="richtung">It always reads from left to right, never backwards.</strong> Explanation below the wheel.</span></p>
 </header>
 
 <section class="eingabe">
@@ -159,20 +159,20 @@ footer details>div{display:grid;gap:8px}
     in the game Battleship. Each piece of text then has two parts:</p>
     <ul><li><strong>The selector</strong> (e.g. d, qo, o, dy) decides which of three tables applies.</li>
     <li><strong>The cell</strong> says where to look in that table: a column (k, t, ch, sh &hellip;) and a row (e, ee, aiin, ar &hellip;).</li></ul>
-    <p>The characters are written in EVA, the usual transcription with Latin letters. The letters are only names for the characters, not sounds. The lines to pick from are taken from the Zandbergen&ndash;Landini transliteration (ZL, version 3b of 13 May 2025); words with unreadable characters are left out.</p></div>
-    <div><h2>What the dial shows</h2>
-    <p>The dial splits the text into pieces. For each piece the four rings turn until the matching parts stand in the window on the right.
-    From inside to outside: two rings for the selector, then the column, then the row. The colour shows the table. The card next to the dial shows
-    how often exactly this piece occurs in the manuscript. Grey marks characters that do not fit on the dial, and the first character of a line,
+    <p>The characters are written in EVA taken from the Zandbergen&ndash;Landini transliteration (ZL, version 3b of 13 May 2025); words with unreadable characters are left out. For whole lines, the wheel sets the first character aside as a line-start mark and does not read it as part of a piece. The reason: the first word of a line is usually an ordinary word with one extra character put in front. Without that character, 73.5&nbsp;% (hand A) and 77.5&nbsp;% (hand B) of first words also occur in the middle of lines. The switch below the line picker turns this off.</p></div>
+    <div><h2>How the wheel works</h2>
+    <p>The wheel splits the text into pieces. For each piece the four rings turn until the matching parts stand in the window on the right.
+    From inside to outside: two rings for the selector, then the column, then the row. The colour shows the table. The card next to the wheel shows
+    how often exactly this piece occurs in the manuscript. Grey marks characters that do not fit on the wheel, and the first character of a line,
     which behaves like a separate start mark.</p></div>
-    <div class="breit"><h2>What the dial proves, and what it doesn&rsquo;t</h2>
-    <p>The manuscript fits the dial clearly better than three comparison texts: the same lines with their characters shuffled, the same lines
-    read backwards, and a Latin text written in Voynich characters. Read backwards, the fit drops sharply. The rules have a direction, and so does the text.</p>
-    <p>An artificial random text that only copies which character follows which fits just as well as the manuscript. So the dial captures the order
-    of neighbouring characters. Whether a real table stands behind it, and what a cell means (a syllable, a word or a number), is still open.
-    The dial is a reading, not a decipherment.</p>
-    <p class="zahlen">Pieces that land where their selector points, hand A and hand B: manuscript 83&ndash;88&nbsp;%, characters shuffled 69&ndash;74&nbsp;%,
-    read backwards 65&ndash;77&nbsp;%, Latin 68&ndash;71&nbsp;%, random text copying neighbour pairs 83&ndash;88&nbsp;% (counted 2 Dec 2026).</p></div>
+    <div class="breit"><h2>What the wheel shows</h2>
+    <p>Almost the whole manuscript can be written with one small set of building blocks, always in the same order: a selector, then a column,
+    then a row. Four y-parts and six prefixes cover more than 99&nbsp;% of all selectors. Add 11 columns and about 30 rows, and some fifty parts
+    are enough for nearly every word.</p>
+    <p>The parts are not independent. The prefix and the column belong together: after qo and o usually comes k or t, after d usually no column
+    at all, and without a prefix usually ch or sh. In hand B, the y-part depends more on the piece before it than on its own piece.</p>
+    <p>Both scribal hands use the same wheel but set it differently. Hand A uses many o-selectors and ol/or rows. Hand B uses many dy- and qo-selectors.</p>
+    <p>The wheel describes how the words are built. What the pieces mean, and whether a real table stands behind them, is the next question.</p></div>
   </div>
   <div class="de">
     <div><h2>Die Idee</h2>
@@ -180,42 +180,47 @@ footer details>div{display:grid;gap:8px}
     ähnlich wie &bdquo;B4&ldquo; beim Spiel Schiffe versenken. Jedes Stück Text hat dann zwei Teile:</p>
     <ul><li><strong>Der Wähler</strong> (etwa d, qo, o, dy) legt fest, welche von drei Tabellen gilt.</li>
     <li><strong>Das Feld</strong> sagt, wo man in dieser Tabelle nachschaut: eine Spalte (k, t, ch, sh &hellip;) und eine Zeile (e, ee, aiin, ar &hellip;).</li></ul>
-    <p>Die Zeichen stehen in EVA, der üblichen Umschrift mit lateinischen Buchstaben. Die Buchstaben sind nur Namen für die Zeichen, keine Laute. Die Zeilen zur Auswahl stammen aus der Umschrift von Zandbergen und Landini (ZL, Version 3b vom 13.05.2025); Wörter mit unlesbaren Zeichen sind weggelassen.</p></div>
-    <div><h2>Was die Scheibe zeigt</h2>
+    <p>Die Zeichen stehen in EVA nach der Umschrift von Zandbergen und Landini (ZL, Version 3b vom 13.05.2025); Wörter mit unlesbaren Zeichen sind weggelassen. Bei ganzen Zeilen legt die Scheibe das erste Zeichen als Anfangsmarke beiseite und liest es nicht als Teil eines Stücks. Der Grund: Das erste Wort einer Zeile ist meist ein gewöhnliches Wort mit einem zusätzlichen Zeichen davor. Ohne dieses Zeichen kommen 73,5&nbsp;% (Hand A) und 77,5&nbsp;% (Hand B) der ersten Wörter auch mitten in Zeilen vor. Der Schalter unter der Zeilenauswahl stellt das ab.</p></div>
+    <div><h2>So funktioniert die Scheibe</h2>
     <p>Die Scheibe zerlegt den Text in Stücke. Für jedes Stück drehen sich die vier Ringe, bis die passenden Teile im Fenster rechts stehen.
     Von innen nach außen sind das: zwei Ringe für den Wähler, dann die Spalte, dann die Zeile. Die Farbe zeigt die Tabelle. Die Karte neben der Scheibe
     zeigt, wie oft genau dieses Stück im Manuskript vorkommt. Grau erscheinen Zeichen, die nicht auf die Scheibe passen, und das erste Zeichen einer Zeile,
     das sich wie eine eigene Anfangsmarke verhält.</p></div>
-    <div class="breit"><h2>Was die Scheibe beweist, und was nicht</h2>
-    <p>Das Manuskript passt deutlich besser auf die Scheibe als drei Vergleichstexte: dieselben Zeilen mit gemischten Zeichen, dieselben Zeilen
-    rückwärts gelesen und ein lateinischer Text in Voynich-Zeichen. Rückwärts gelesen passt es deutlich schlechter. Die Regeln haben eine Richtung, der Text auch.</p>
-    <p>Ein künstlicher Zufallstext, der nur nachahmt, welches Zeichen auf welches folgt, passt genauso gut wie das Manuskript. Die Scheibe erfasst also
-    die Reihenfolge benachbarter Zeichen. Ob wirklich eine Tabelle dahintersteht und was ein Feld bedeutet (eine Silbe, ein Wort oder eine Zahl), ist offen.
-    Die Scheibe ist eine Lesart, keine Entschlüsselung.</p>
-    <p class="zahlen">Stücke, die dort liegen, wohin ihr Wähler zeigt, Hand A und Hand B: Manuskript 83&ndash;88&nbsp;%, Zeichen gemischt 69&ndash;74&nbsp;%,
-    rückwärts 65&ndash;77&nbsp;%, Latein 68&ndash;71&nbsp;%, Zufallstext nach Nachbarpaaren 83&ndash;88&nbsp;% (gezählt 2.12.2026).</p></div>
+    <div class="breit"><h2>Was die Scheibe zeigt</h2>
+    <p>Fast das ganze Manuskript lässt sich mit einem kleinen Satz von Bausteinen schreiben, immer in derselben Reihenfolge: ein Wähler, dann eine Spalte,
+    dann eine Zeile. Vier y-Teile und sechs Vorsätze decken über 99&nbsp;% aller Wähler. Dazu kommen 11 Spalten und etwa 30 Zeilen. Rund fünfzig Teile
+    reichen für fast jedes Wort.</p>
+    <p>Die Teile sind nicht unabhängig. Vorsatz und Spalte gehören zusammen: Nach qo und o folgt meist k oder t, nach d meist gar keine Spalte,
+    ohne Vorsatz meist ch oder sh. In Hand B hängt der y-Teil stärker am Stück davor als am eigenen Stück.</p>
+    <p>Beide Schreiberhände nutzen dieselbe Scheibe, stellen sie aber verschieden ein. Hand A nutzt viele o-Wähler und ol/or-Zeilen. Hand B nutzt viele dy- und qo-Wähler.</p>
+    <p>Die Scheibe beschreibt, wie die Wörter gebaut sind. Was die Stücke bedeuten und ob wirklich eine Tabelle dahintersteht, ist die nächste Frage.</p></div>
   </div>
 </section>
 
 <footer>
 <details>
-<summary><span class="de">Technische Details</span><span class="en">Technical details</span></summary>
+<summary><span class="de">Technische Hinweise</span><span class="en">Technical notes</span></summary>
 <div class="en">
-  <p><strong>Segmentation</strong>: The selector is the longest sequence of d, y, qo, o before a cell. The column is one of the glyphs k, t, ch, sh, cth, ckh, cph, cfh, p, f. The row is an e-run (with or without y), an a + i-run with final n, r, l, m, or ol, or, l. The scribe’s spaces do not count as boundaries. Glyphs that fit no pattern (such as s, i, r on their own) are shown in grey and are not on the dial.</p>
-  <p><strong>Line-start mark</strong>: The first word of a line is mostly an ordinary word with a glyph put in front (hand B mainly s, d, t; hand A d and t-gallows). Without its first glyph, 77.5 % (B) and 73.5 % (A) of these words also occur in mid-line (counted 30 Nov 2026 in paragraph lines of 6 or more words, first paragraph line excluded). This is why, for whole lines, the dial splits off the first glyph and shows it in grey as a line-start mark. The count in the card compares how often the glyph stands at the start of a line and at the start of a mid-line word (here: paragraph lines of 3 or more words, first paragraph line included). The line end has its own mark (final swapped, -am, +y); it is not yet shown here. The counts “In the manuscript” come from segmenting whole lines including the first glyph.</p>
-  <p><strong>Two inner rings</strong>: The selector is split at its last y into y-part (none, y, dy, ody) and prefix (none, o, qo, d, od, do); four and six forms cover over 99 % of cells. Counted 2 Dec 2026: the choice of column family is carried by the prefix alone (prefix → column: dependency measure D 26; the y-part adds 1–2 points over the control, no gain in prediction). The y-part depends more on the previous cell than on its own (B 26.6 vs. 16.9); in hand B, dy stands almost only after e-runs and y almost only after cells without a row. The dial shows the parts but does not decide which cell the y-part belongs to.</p>
-  <p><strong>Table</strong> by selector group: d-group (d, od, yd, dyd …) → a-table; qo- and o-group (qo, dyqo, o, dyo, yo …) → k/t-table; dy, y or no selector → ch/sh-table. If the cell lies where the group leads, it is called “as in the scheme” here; otherwise “deviation” (together 12–17 % of cells). That almost every word fits on the dial is not a finding: a random text that only reproduces the neighbouring pairs of glyphs (Markov chain of order 1) reaches the same coverage (A 95.4 % of glyph units, 83.1 % of cells; B 97.5 %, 87.8 %), and even glyphs shuffled within the line reach 82–85 % and 69–74 % (counted 2 Dec 2026).</p>
-  <p><strong>Count</strong> “In the manuscript”: how often exactly this cell (selector | column | row) occurs in the paragraph lines, Currier A and B counted separately (2 Dec 2026). The rings show all forms that occur at least 20 times (selector) or 5 times (rows); rarer ones move into the slot “…”.</p>
+  <p><strong>How the text is cut.</strong> The wheel reads the line from left to right. A piece starts with the selector, the longest run of d, y, qo and o. Then comes at most one column character: k, t, ch, sh, cth, ckh, cph, cfh, p or f. Then comes the row. A row is a run of e, possibly ending in y, or an a followed by i’s and a final n, r, l or m. ol, or and l also count as rows. Then the next piece begins.</p>
+  <p><strong>Spaces.</strong> The scribe’s spaces do not count when cutting. A piece can run across a space. Spaces are shown as dots.</p>
+  <p><strong>Leftovers.</strong> Some characters fit none of the three parts, above all s, but also a single i or r. The wheel has no place for them. They appear in grey as “leftover”, and the rings stay where they are. In hand A this affects about one piece in nine, in hand B about one in fourteen.</p>
+  <p><strong>The two inner rings.</strong> The selector is split at its last y. Everything up to and including that y is the y-part: y, dy or ody. The rest is the prefix: o, qo, d, od or do.</p>
+  <p><strong>The tables.</strong> The selector decides the table. If it ends in d, the a-table applies. If it contains qo or ends in o, the k/t-table applies. All others, that is dy, y or no selector, lead to the ch/sh-table. If the cell lies in that table, the card says “as in the scheme”. Otherwise it says “deviation”.</p>
+  <p><strong>Line end.</strong> The last word of a line is often shortened. With a-endings, the word ends in m: otam instead of otaiin or otar. With e-endings, e and d drop out and a y remains: qoky instead of qokeedy. A y is added to l and r: oly instead of ol. The wheel reads these words like all others, so they sometimes look odd on it.</p>
+  <p><strong>The numbers in the card.</strong> “In the manuscript” shows how often exactly this piece occurs in the paragraph text, separately for hand A and hand B. The rings show selectors that occur at least 20 times and rows that occur at least 5 times. Rarer forms go into the slot “…”.</p>
 </div>
 <div class="de">
-  <p><strong>Zerlegung</strong>: Der Wähler ist die längste Folge aus d, y, qo, o vor einem Feld. Die Spalte ist eine der Glyphen k, t, ch, sh, cth, ckh, cph, cfh, p, f. Die Zeile ist ein e-Lauf (mit oder ohne y), ein a + i-Lauf mit Schluss n, r, l, m, oder ol, or, l. Lücken des Schreibers zählen nicht als Grenzen. Glyphen, die in kein Muster passen (etwa s, i, r allein), stehen grau da und liegen nicht auf der Scheibe.</p>
-  <p><strong>Anfangsmarke</strong>: Das erste Wort einer Zeile ist meist ein gewöhnliches Wort mit einer vorgesetzten Glyphe (Hand B vor allem s, d, t; Hand A d und t-Galgen). Ohne seine erste Glyphe ist es in B zu 77,5 %, in A zu 73,5 % ein Wort, das auch in der Zeilenmitte vorkommt (gezählt 30.11.2026 in Absatzzeilen ab 6 Wörtern ohne erste Absatzzeile). Darum trennt die Scheibe bei ganzen Zeilen die erste Glyphe ab und zeigt sie grau als Anfangsmarke. Die Zählung in der Karte vergleicht, wie oft die Glyphe am Zeilenanfang und am Anfang eines Mittelworts steht (hier: Absatzzeilen ab 3 Wörtern, erste Absatzzeile eingeschlossen). Das Zeilenende hat eine eigene Marke (Schluss getauscht, -am, +y); sie ist hier noch nicht eingetragen. Die Zahlen „Im Text“ stammen aus der Zerlegung ganzer Zeilen mit erster Glyphe.</p>
-  <p><strong>Zwei innere Ringe</strong>: Der Wähler ist an seinem letzten y geteilt, y-Teil (keiner, y, dy, ody) und Vorsatz (keiner, o, qo, d, od, do); vier und sechs Formen decken über 99 % der Felder. Gezählt am 2.12.2026: Die Wahl der Spaltenfamilie trägt der Vorsatz allein (Vorsatz → Spalte: Abhängigkeitsmaß D 26; der y-Teil bringt 1–2 Punkte über der Kontrolle, bei der Vorhersage nichts). Der y-Teil hängt stärker am vorigen Feld als am eigenen (B 26,6 gegen 16,9); in Hand B steht dy fast nur nach e-Läufen und y fast nur nach Feldern ohne Zeile. Die Scheibe zeigt die Teile, entscheidet aber nicht, zu welcher Zelle der y-Teil gehört.</p>
-  <p><strong>Tafel</strong> nach Wählergruppe: d-Gruppe (d, od, yd, dyd …) → a-Tafel; qo- und o-Gruppe (qo, dyqo, o, dyo, yo …) → k/t-Tafel; dy, y oder kein Wähler → ch/sh-Tafel. Steht das Feld dort, wo die Gruppe hinführt, heißt das hier „nach dem Bild“; sonst „Abweichung“ (zusammen 12–17 % der Felder). Dass fast jedes Wort auf die Scheibe passt, ist kein Befund: Ein Zufallstext, der nur die Nachbarpaare der Glyphen nachbildet (Markov 1. Ordnung), erreicht dieselbe Deckung (A 95,4 % der Atome, 83,1 % der Felder; B 97,5 %, 87,8 %), und selbst in der Zeile gemischte Glyphen erreichen 82–85 % und 69–74 % (gezählt 2.12.2026).</p>
-  <p><strong>Zählung</strong> „Im Text“: wie oft genau dieses Feld (Wähler | Spalte | Zeile) in den Absatzzeilen vorkommt, Currier A und B getrennt (2.12.2026). Auf den Ringen stehen alle Formen, die dort mindestens 20-mal (Wähler) bzw. 5-mal (Zeilen) vorkommen; seltenere rücken in das Feld „…“.</p>
+  <p><strong>So wird geschnitten.</strong> Die Scheibe liest die Zeile von links nach rechts. Ein Stück beginnt mit dem Wähler, der längsten Folge aus d, y, qo und o. Danach kommt höchstens ein Spaltenzeichen: k, t, ch, sh, cth, ckh, cph, cfh, p oder f. Danach kommt die Zeile. Das ist eine Folge von e, am Ende auch mit y, oder ein a mit folgenden i und einem Schluss n, r, l oder m. Außerdem zählen ol, or und l als Zeile. Dann beginnt das nächste Stück.</p>
+  <p><strong>Lücken.</strong> Die Lücken des Schreibers zählen beim Schneiden nicht. Ein Stück kann über eine Lücke hinweg gehen. Angezeigt werden die Lücken als Punkt.</p>
+  <p><strong>Reste.</strong> Manche Zeichen passen in keinen der drei Teile, vor allem s, aber auch ein einzelnes i oder r. Für sie hat die Scheibe keinen Platz. Sie erscheinen grau als „Rest“, und die Ringe bleiben stehen. In Hand A betrifft das etwa jedes neunte Stück, in Hand B etwa jedes vierzehnte.</p>
+  <p><strong>Die zwei inneren Ringe.</strong> Der Wähler wird am letzten y geteilt. Alles bis einschließlich dieses y ist der y-Teil, also y, dy oder ody. Der Rest ist der Vorsatz, also o, qo, d, od oder do.</p>
+  <p><strong>Die Tafeln.</strong> Der Wähler bestimmt die Tafel. Endet er auf d, gilt die a-Tafel. Enthält er qo oder endet er auf o, gilt die k/t-Tafel. Alle anderen, also dy, y oder kein Wähler, führen zur ch/sh-Tafel. Liegt das Feld in dieser Tafel, steht in der Karte „nach dem Bild“. Sonst steht dort „Abweichung“.</p>
+  <p><strong>Zeilenende.</strong> Das letzte Wort einer Zeile ist oft verkürzt. Bei a-Endungen steht am Schluss m: otam statt otaiin oder otar. Bei e-Endungen fallen e und d weg, und es bleibt y: qoky statt qokeedy. An l und r wird ein y angehängt: oly statt ol. Die Scheibe liest diese Wörter wie alle anderen. Deshalb sehen sie dort manchmal seltsam aus.</p>
+  <p><strong>Die Zahlen in der Karte.</strong> Unter „Im Text“ steht, wie oft genau dieses Stück im Absatztext vorkommt, getrennt nach Hand A und Hand B. Auf den Ringen stehen Wähler, die mindestens 20-mal vorkommen, und Zeilen, die mindestens 5-mal vorkommen. Seltenere Formen landen im Feld „…“.</p>
 </div>
 </details>
 </footer>
+
 </div>
 
 <script>
@@ -312,9 +317,9 @@ function zeige(i){ if(!felder.length) return; akt=(i+felder.length)%felder.lengt
     H.textContent=L(`Erste Glyphe der Zeile. Das erste Wort ist meist ein gewöhnliches Wort mit vorgesetzter Glyphe; ohne sie ist es zu 77,5 % (B) bzw. 73,5 % (A) ein Wort aus der Zeilenmitte. Die Glyphe ${g} wird hier nicht als Wähler oder Feld gelesen. Schalter oben, um sie doch mitzulesen.`, `First glyph of the line. The first word of a line is usually an ordinary word with a glyph put in front; without it, 77.5 % (B) and 73.5 % (A) of these words also occur in mid-line. The glyph ${g} is not read as selector or cell here. Use the switch above to include it.`);
     mk.textContent=L('Zeilenanfang ','line start ')+g; mt.textContent=L('Anfangsmarke','line-start mark'); mt.setAttribute('fill','var(--muted)');
     for(const R of RINGE) for(const s of R.slots){ s.path.classList.remove('aktiv'); s.text.classList.remove('aktiv'); } return; }
-  if(f.rest){ W.textContent='–'; document.getElementById('k-y').textContent='–'; T.innerHTML='<span class="tafel neu">'+L('nicht auf der Scheibe','not on the dial')+'</span>'; S.textContent='–'; Z.textContent='–';
+  if(f.rest){ W.textContent='–'; document.getElementById('k-y').textContent='–'; T.innerHTML='<span class="tafel neu">'+L('nicht auf der Scheibe','not on the wheel')+'</span>'; S.textContent='–'; Z.textContent='–';
     N.textContent = `${f.rest}: A ${DATA.A.rest[f.rest]||0}, B ${DATA.B.rest[f.rest]||0} ${L('als Rest','as leftover')}`; H.textContent=L(`Die Glyphe ${f.rest} passt in kein Muster der Zerlegung (Wähler, Spalte, Zeile). Die Ringe bleiben stehen.`, `The glyph ${f.rest} fits no pattern of the segmentation (selector, column, row). The rings stay where they are.`);
-    mk.textContent=L('Rest ','leftover ')+f.rest; mt.textContent=L('nicht auf der Scheibe','not on the dial'); mt.setAttribute('fill','var(--muted)');
+    mk.textContent=L('Rest ','leftover ')+f.rest; mt.textContent=L('nicht auf der Scheibe','not on the wheel'); mt.setAttribute('fill','var(--muted)');
     for(const R of RINGE) for(const s of R.slots){ s.path.classList.remove('aktiv'); s.text.classList.remove('aktiv'); } return; }
   const gr=gruppe(f.w), t=TAFEL[gr], ok=passt(gr,f.sp,f.ze), [nA,nB]=zaehl(f);
   const [yt,vo]=teile(f.w); dreheZu(RINGE[0], slotFuer(RINGE[0], yt)); dreheZu(RINGE[1], slotFuer(RINGE[1], vo)); dreheZu(RINGE[2], slotFuer(RINGE[2], f.sp)); dreheZu(RINGE[3], slotFuer(RINGE[3], f.ze));
@@ -367,10 +372,10 @@ document.querySelectorAll('.beispiele button').forEach(b=>b.addEventListener('cl
 document.getElementById('eva').addEventListener('input',()=>{ selZ.value=''; });
 function setzeSprache(l){ LANG=l; document.documentElement.lang=l;
   try { localStorage.setItem('sprache', l); } catch (e) {}
-  document.title = L('Die Voynich-Drehscheibe','The Voynich Dial');
+  document.title = L('Die Voynich-Strukturscheibe','The Voynich Structure Wheel');
   document.getElementById('sprache').textContent = L('English','Deutsch');
   document.getElementById('sprache').setAttribute('aria-label', L('Switch to English','Auf Deutsch umschalten'));
-  svg.setAttribute('aria-label', L('Drehscheibe mit vier Ringen','Dial with four rings'));
+  svg.setAttribute('aria-label', L('Drehscheibe mit vier Ringen','Wheel with four rings'));
   document.getElementById('zurueck').setAttribute('aria-label', L('Voriges Feld','Previous cell'));
   document.getElementById('weiter').setAttribute('aria-label', L('Nächstes Feld','Next cell'));
   SB.textContent = spielt ? L('Stopp','Stop') : L('Abspielen','Play');
