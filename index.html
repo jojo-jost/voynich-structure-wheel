@@ -21,7 +21,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 .wrap{max-width:1080px;margin:0 auto;display:grid;gap:22px}
 h1{font-family:var(--disp);font-size:30px;font-weight:600;margin:0 0 4px;text-wrap:balance}
 .sub{color:var(--fg2);margin:0;max-width:72ch}
-.eingabe{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.eingabe{display:grid;grid-template-columns:1fr;gap:10px;align-items:center}
 .eingabe label{grid-column:1/-1;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 input#eva{font-family:var(--mono);font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--fg);min-width:0;width:100%;box-sizing:border-box}
 input#eva:focus,button:focus-visible,select:focus-visible{outline:2px solid var(--kt);outline-offset:2px}
@@ -97,6 +97,8 @@ button.sprache{flex:none;font-size:13px;padding:6px 12px;border-radius:999px}
 .intro .breit{grid-column:1/-1}
 .intro .zahlen{font-size:13px;color:var(--muted)}
 .richtung{color:#d1242f;font-weight:700}
+button.abspielen{background:#0969da;color:#fff;border-color:#0969da;font-weight:600}
+button.abspielen:hover{background:#0858b9;border-color:#0858b9}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .richtung{color:#ff6b6b}}
 .intro li{margin:4px 0}
 footer details{max-width:80ch}
@@ -117,7 +119,6 @@ footer details>div{display:grid;gap:8px}
 <section class="eingabe">
   <label for="eva"><span class="de">Wort oder Zeile in EVA</span><span class="en">Word or line in EVA</span></label>
   <input id="eva" type="text" value="dal shedy qokedy shedy dain daiin" spellcheck="false" autocomplete="off">
-  <button class="primaer" id="los"><span class="de">Abbilden</span><span class="en">Show</span></button>
   <div class="beispiele"><span class="de">Beispiele aus dem Text:</span><span class="en">Examples from the manuscript:</span></div>
   <div class="auswahl"><span class="de">Zeile wählen:</span><span class="en">Pick a line:</span>
     <select id="seite" aria-label="Seite"></select><select id="zeile" aria-label="Zeile"></select>
@@ -141,7 +142,7 @@ footer details>div{display:grid;gap:8px}
     <div class="steuer">
       <button id="zurueck" aria-label="Voriges Feld">◀ <span class="de">Zurück</span><span class="en">Back</span></button>
       <button id="weiter" aria-label="Nächstes Feld"><span class="de">Weiter</span><span class="en">Next</span> ▶</button>
-      <button id="spiel">Abspielen</button>
+      <button id="spiel" class="abspielen">Abspielen</button>
     </div>
   </aside>
 </main>
@@ -343,7 +344,7 @@ function baue(){ const s=document.getElementById('eva').value; const {out,luecke
   const H=document.getElementById('k-h'); if(!felder.length){ H.textContent=L('Keine Glyphen erkannt. Bitte EVA eingeben (a, ch, d, e, k, o, qo, sh, t, y …).','No glyphs recognised. Please enter EVA (a, ch, d, e, k, o, qo, sh, t, y …).'); return; }
   zeige(0); if(fremd.length) H.textContent += `${L(' Nicht gelesen: ',' Not read: ')}${[...new Set(fremd)].join(' ')}.`; }
 
-document.getElementById('los').onclick=baue; document.getElementById('marke').onchange=baue; document.getElementById('eva').addEventListener('keydown',e=>{ if(e.key==='Enter') baue(); });
+document.getElementById('marke').onchange=baue; document.getElementById('eva').addEventListener('keydown',e=>{ if(e.key==='Enter') baue(); });
 document.getElementById('zurueck').onclick=()=>zeige(akt-1); document.getElementById('weiter').onclick=()=>zeige(akt+1);
 const SB=document.getElementById('spiel'); SB.onclick=()=>{ if(spielt){ clearInterval(spielt); spielt=null; SB.textContent=L('Abspielen','Play'); } else { spielt=setInterval(()=>zeige(akt+1),1400); SB.textContent=L('Stopp','Stop'); } };
 document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; if(e.key==='ArrowRight') zeige(akt+1); if(e.key==='ArrowLeft') zeige(akt-1); });
@@ -369,7 +370,7 @@ selZ.onchange=nimmZeile;
 document.getElementById('zufall').onclick=()=>{ const P=[]; SEITEN.forEach((x,i)=>x[3].forEach((z,j)=>{ if(z[1]==='P'&&z[2].includes(' ')) P.push([i,j]); }));
   const [i,j]=P[Math.floor(Math.random()*P.length)]; selS.value=i; selZ.value=''; fuelleZeilen(); selZ.value=j; nimmZeile(); };
 document.querySelectorAll('.beispiele button').forEach(b=>b.addEventListener('click',()=>waehle(b.textContent)));
-document.getElementById('eva').addEventListener('input',()=>{ selZ.value=''; });
+let tippT=null; document.getElementById('eva').addEventListener('input',()=>{ selZ.value=''; clearTimeout(tippT); tippT=setTimeout(baue,500); });
 function setzeSprache(l){ LANG=l; document.documentElement.lang=l;
   try { localStorage.setItem('sprache', l); } catch (e) {}
   document.title = L('Die Voynich-Strukturscheibe','The Voynich Structure Wheel');
